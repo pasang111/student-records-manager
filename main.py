@@ -1,3 +1,5 @@
+from algorithms.bubble_sort import bubble_sort
+
 students = [
     {"id": 101, "name": "Ram"},
     {"id": 102, "name": "Sita"},
@@ -38,3 +40,11 @@ if result:
     print("Name:", result["name"])
 else:
     print("Student not found")
+
+
+numbers = [5, 2, 8, 1]
+
+sorted_numbers = bubble_sort(numbers)
+
+print("Original list:", numbers)
+print("Sorted list:", sorted_numbers)
