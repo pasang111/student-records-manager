@@ -1,4 +1,5 @@
 from algorithms.bubble_sort import bubble_sort
+from algorithms.student_sort import sort_student_by_marks
 
 students = [
     {"id": 101, "name": "Ram"},
@@ -48,3 +49,16 @@ sorted_numbers = bubble_sort(numbers)
 
 print("Original list:", numbers)
 print("Sorted list:", sorted_numbers)
+
+students_with_marks = [
+    {"id": 101, "name": "Ram", "marks": 75},
+    {"id": 102, "name": "Sita", "marks": 90},
+    {"id": 103, "name": "Hari", "marks": 60},
+    {"id": 104, "name": "Gita", "marks": 85}
+]
+
+sorted_students = sort_student_by_marks(students_with_marks)
+print("\nStudents sorted by marks:")
+
+for students in sorted_students:
+    print(students["name"], "-", students["marks"])
