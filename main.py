@@ -8,6 +8,19 @@ students = [
     {"id": 104, "name": "Gita"}
 ]
 
+def add_student(students):
+    
+    name = input("Enter student name: ")
+
+    new_id = students[-1]["id"] + 1 # Generate a new ID by adding 1 to the last student's ID
+
+    new_student = {"id": new_id, "name": name} # Create a new student dictionary
+    
+    students.append(new_student)
+
+    print("Student added successfully!!!")
+
+
 def linear_search(students,target_id):
 
     for student in students:
