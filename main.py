@@ -2,24 +2,74 @@ from algorithms.bubble_sort import bubble_sort
 from algorithms.student_sort import sort_student_by_marks
 
 students = [
-    {"id": 101, "name": "Ram"},
-    {"id": 102, "name": "Sita"},
-    {"id": 103, "name": "Hari"},
-    {"id": 104, "name": "Gita"}
+    {"id": 101, "name": "Ram", "marks": 75},
+    {"id": 102, "name": "Sita", "marks": 90},
+    {"id": 103, "name": "Hari", "marks": 60},
+    {"id": 104, "name": "Gita", "marks": 85}
 ]
 
 def add_student(students):
     
     name = input("Enter student name: ")
 
+    marks = int(input("Enter your marks: "))
+
     new_id = students[-1]["id"] + 1 # Generate a new ID by adding 1 to the last student's ID
 
-    new_student = {"id": new_id, "name": name} # Create a new student dictionary
+    new_student = {"id": new_id, "name": name, "marks": marks} 
     
     students.append(new_student)
 
     print("Student added successfully!!!")
 
+def display_student(students):
+    for student in students:
+        print("ID:", student["id"])
+        print("Name:", student["name"])
+        print("Marks:", student["marks"])
+        print("-------------------")
+
+    print("\n -- Student Records --")
+
+def delete_student(students):
+
+    target_id = int(input("Enter the Student ID to delete: "))
+
+    student = linear_search(students, target_id)
+
+    if student:
+        students.remove(student)
+        print("Student deleted successfully!")
+    else:
+        print("Student not found")
+
+def update_student(students):
+    target_id = int(input("Enter Student ID to update: "))
+    student = linear_search(students,target_id)
+
+    if student:
+        new_marks = int(input("Enter the new marks: "))
+        student["marks"] = new_marks
+
+        print("Student mark updated Successfully!")
+    else:
+        print("Student not found")
+
+def show_menu():
+
+    print("\n--- STUDENT RECORDS MANAGER ---")
+    print("1. Add Student")
+    print("2. Display Students")
+    print("3. Search Student")
+    print("4. Update Student")
+    print("5. Delete Student")
+    print("6. Sort Students")
+    print("7. Exit")
+
+def get_choice():
+    choice = input("Enter your choice: ")
+
+    return choice
 
 def linear_search(students,target_id):
 
@@ -73,5 +123,49 @@ students_with_marks = [
 sorted_students = sort_student_by_marks(students_with_marks)
 print("\nStudents sorted by marks:")
 
-for students in sorted_students:
-    print(students["name"], "-", students["marks"])
+for student in sorted_students:
+    print(student["name"], "-", student["marks"])
+
+while True:
+    
+    show_menu(  )
+
+    choice = get_choice()
+
+    if choice == "1":
+        add_student(students)
+
+    if choice == "2":
+        display_student(students)
+
+    if choice == "3":
+
+        target_id = int(input("Enter Student Id to search: "))
+
+        student = linear_search(students, target_id)
+
+        if student:
+            print("Student Found")
+            print("ID:", student["id"])
+            print("Name:", student["name"])
+            print("Marks:", student["marks"])
+
+        else:
+            print("Student not found")
+
+    if choice == "4":
+        update_student(students)
+
+    if choice == "5":
+        delete_student(students)
+
+    if choice == "6":
+        sorted_students = sort_student_by_marks(students)
+
+        for student in sorted_students:
+            print(student["name"], "-", student["marks"])
+
+    if choice == "7":
+        print("Thank you for using Student Record Manager!")
+
+        break
