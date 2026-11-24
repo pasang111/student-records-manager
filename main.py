@@ -12,8 +12,24 @@ def add_student(students):
     
     name = input("Enter student name: ")
 
-    marks = int(input("Enter your marks: "))
+    if not name:
+        print("Student name cannot be empty!!")
+        return
 
+    for student in students:
+        if student["name"].lower() == name.lower():
+            print("Student name already exist!!")
+            return
+
+    try:
+        marks = int(input("Enter your marks: "))
+    except ValueError:
+        print("Please enter number only !!")
+        return
+
+    if marks < 0 or marks >100:
+        print("Marks must be between 0 to 100")
+    
     new_id = students[-1]["id"] + 1 # Generate a new ID by adding 1 to the last student's ID
 
     new_student = {"id": new_id, "name": name, "marks": marks} 
@@ -22,14 +38,21 @@ def add_student(students):
 
     print("Student added successfully!!!")
 
+
 def display_student(students):
+
+    print("\n--- Student Records ---")
+
+    if not students:
+        print("No student records found!")
+        return
+
     for student in students:
         print("ID:", student["id"])
         print("Name:", student["name"])
         print("Marks:", student["marks"])
         print("-------------------")
 
-    print("\n -- Student Records --")
 
 def delete_student(students):
 
@@ -126,20 +149,22 @@ print("\nStudents sorted by marks:")
 for student in sorted_students:
     print(student["name"], "-", student["marks"])
 
+print("MENU LOOP STARTED")
+
 while True:
-    
-    show_menu(  )
+
+    show_menu()
 
     choice = get_choice()
+    
 
     if choice == "1":
         add_student(students)
 
-    if choice == "2":
+    elif choice == "2":
         display_student(students)
 
-    if choice == "3":
-
+    elif choice == "3":
         target_id = int(input("Enter Student Id to search: "))
 
         student = linear_search(students, target_id)
@@ -149,23 +174,25 @@ while True:
             print("ID:", student["id"])
             print("Name:", student["name"])
             print("Marks:", student["marks"])
-
         else:
             print("Student not found")
 
-    if choice == "4":
+    elif choice == "4":
         update_student(students)
 
-    if choice == "5":
+    elif choice == "5":
         delete_student(students)
 
-    if choice == "6":
+    elif choice == "6":
         sorted_students = sort_student_by_marks(students)
 
         for student in sorted_students:
             print(student["name"], "-", student["marks"])
 
-    if choice == "7":
+    elif choice == "7":
         print("Thank you for using Student Record Manager!")
-
         break
+
+    else:
+        print("Invalid choice! Please select 1-7.")
+
