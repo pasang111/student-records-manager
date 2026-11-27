@@ -79,7 +79,7 @@ def delete_student(students):
     target_id = int(input("Enter the Student ID to delete: "))
 
     # Search for the student using linear search
-    student = linear_search(students, target_id)
+    student = binary_search_by_id(students, target_id)
 
     # Delete the student if found
     if student:
@@ -96,12 +96,16 @@ def update_student(students):
     target_id = int(input("Enter Student ID to update: "))
 
     # Search for the student
-    student = linear_search(students, target_id)
+    student = binary_search_by_id(students, target_id)
 
     if student:
         # Get new marks from the user
         new_marks = int(input("Enter the new marks: "))
 
+        if new_marks < 0 or new_marks > 100:
+            print("Marks must be between 0 and 100")
+            return
+    
         # Update the student's marks
         student["marks"] = new_marks
 
