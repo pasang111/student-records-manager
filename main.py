@@ -1,6 +1,8 @@
 
 from algorithms.bubble_sort import bubble_sort
 from algorithms.student_sort import sort_student_by_marks
+from algorithms.binary_search import binary_search_by_id
+
 
 # List of students with their ID, name, and marks
 students = [
@@ -225,7 +227,7 @@ while True:
     elif choice == "3":
         target_id = int(input("Enter Student Id to search: "))
 
-        student = linear_search(students, target_id)
+        student = binary_search_by_id(students, target_id)
 
         if student:
             print("Student Found")
