@@ -183,38 +183,8 @@ def search_by_name(students, target_name):
     # Return None if the student is not found
     return None
 
-
-# Test linear search using student ID
-results = linear_search(students, 104)
-
-if results:
-    print("Student found!!")
-    print("Id", results["id"])
-    print("Name", results["name"])
-else:
-    print("Student not found")
-
-
-# Test searching for a student using their name
-result = search_by_name(students, "hari")
-
-if result:
-    print("Student found")
-    print("Id:", result["id"])
-    print("Name:", result["name"])
-else:
-    print("Student not found")
-
-
 # Test bubble sort using a list of numbers
 numbers = [5, 2, 8, 1]
-
-# Sort the numbers using bubble sort
-sorted_numbers = bubble_sort(numbers)
-
-print("Original list:", numbers)
-print("Sorted list:", sorted_numbers)
-
 
 # Create another student list to test sorting by marks
 students_with_marks = [
@@ -224,18 +194,6 @@ students_with_marks = [
     {"id": 104, "name": "Gita", "marks": 85}
 ]
 
-# Sort students according to their marks
-sorted_students = sort_student_by_marks(students_with_marks)
-
-print("\nStudents sorted by marks:")
-
-# Display sorted student names and marks
-for student in sorted_students:
-    print(student["name"], "-", student["marks"])
-
-
-# Start the main menu loop
-print("MENU LOOP STARTED")
 
 while True:
 
