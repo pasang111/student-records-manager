@@ -29,7 +29,7 @@ def load_students():
 # Function to save students into JSON file
 def save_students(students):
     with open("data/students.json", "w") as file:
-        json.dump(students, file, indent=4)
+        json.dump(students, file, indent=2)
 
 
 # Load students from JSON file
