@@ -1,16 +1,39 @@
 
+import json
+
 from algorithms.bubble_sort import bubble_sort
 from algorithms.student_sort import sort_student_by_marks
 from algorithms.binary_search import binary_search_by_id
 
 
-# List of students with their ID, name, and marks
-students = [
-    {"id": 101, "name": "Ram", "marks": 75},
-    {"id": 102, "name": "Sita", "marks": 90},
-    {"id": 103, "name": "Hari", "marks": 60},
-    {"id": 104, "name": "Gita", "marks": 85}
-]
+# Function to load students from JSON file
+def load_students():
+    try:
+        with open("data/students.json", "r") as file:
+            students = json.load(file)
+        return students
+
+    except FileNotFoundError:
+        print("Student data file not found!")
+
+        students = [
+            {"id": 101, "name": "Ram", "marks": 75},
+            {"id": 102, "name": "Sita", "marks": 90},
+            {"id": 103, "name": "Hari", "marks": 60},
+            {"id": 104, "name": "Gita", "marks": 85}
+        ]
+
+        save_students(students)
+        return students
+
+# Function to save students into JSON file
+def save_students(students):
+    with open("data/students.json", "w") as file:
+        json.dump(students, file, indent=4)
+
+
+# Load students from JSON file
+students = load_students()
 
 
 # Function to add a new student
@@ -52,6 +75,7 @@ def add_student(students):
     students.append(new_student)
 
     print("Student added successfully!!!")
+    save_students(students)  # Save updated student list
 
 
 # Function to display all student records
@@ -85,6 +109,7 @@ def delete_student(students):
     if student:
         students.remove(student)
         print("Student deleted successfully!")
+        save_students(students)  # Save updated student list
     else:
         print("Student not found")
 
@@ -110,6 +135,7 @@ def update_student(students):
         student["marks"] = new_marks
 
         print("Student mark updated Successfully!")
+        save_students(students)  # Save updated student list
     else:
         print("Student not found")
 
