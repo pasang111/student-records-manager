@@ -30,7 +30,7 @@ root.minsize(900,600)
 root.configure(bg="#F4F6F9")
 
 #Creating the sidebar
-sidebar = tk.Frame(root, bg="#1E293B", width=200)
+sidebar = tk.Frame(root, bg="#1E293B", width=240)
 sidebar.pack(side="left", fill="y") #Here fill="x" streches horizantally while fill="y" streches vertically
 
 #prevent the sidebar from srinking
@@ -46,7 +46,7 @@ app_title = tk.Label(
     anchor="w"
 )
 
-app_title.pack(fill="x",padx=30,pady=30) #pady adds vertical spacing
+app_title.pack(fill="x",padx=20,pady=30) #pady adds vertical spacing
 
 # # Sidebar navigation items
 # pack() → places the label inside its parent.
@@ -116,82 +116,115 @@ total_title = tk.Label(
     text="Total Students",
     font=("Arial", 12),
     bg="white",
-    fg="#64748B"
+    fg = "#64748B"
 )
-total_title.pack(anchor="w", padx=20, pady=(20, 5))
+total_title.pack(anchor="w",padx=20,pady=(20,5))
 
-# Student count
+#Student count
 total_number = tk.Label(
     total_card,
     text=str(len(students)),
-    font=("Arial", 28, "bold"),
+    font=("Arial",28,"bold"),
     bg="white",
-    fg="#1E293B"
+    fg="#1E293B"   
 )
-total_number.pack(anchor="w", padx=20)
+total_number.pack(anchor="w",padx=20)
 
-# Create the average marks card
+#Create the average marks card
 average_card = tk.Frame(
     main_content,
     bg="white",
     width=250,
     height=130
 )
-average_card.pack(anchor="w", padx=30, pady=10)
+average_card.pack(anchor="w",padx=30,pady=10)
 
-# Prevent the card from shrinking
-average_card.pack_propagate(False)
+#Prevent the card from shrinking
+average_card.propagate(False)
 
-# Card heading
+#Card heading
 average_title = tk.Label(
     average_card,
     text="Average Marks",
-    font=("Arial", 12),
-    bg="white",
+    font=("Arial",12),
+    bg="White",
     fg="#64748B"
 )
-average_title.pack(anchor="w", padx=20, pady=(20, 5))
+average_title.pack(anchor="w",padx=20,pady=(20,5))
 
-# Display average marks
-average_number = tk.Label(
+#Display average marks
+average__number = tk.Label(
     average_card,
-    text=f"{average_marks:.2f}",
-    font=("Arial", 28, "bold"),
-    bg="white",
+    text=f"{average_marks:.2f}", #f allows us to insert a variable into text. .2f displays a number with exactly two decimal places.  
+    font=("Arial",28,"bold"),
+    bg="White",
     fg="#1E293B"
 )
-average_number.pack(anchor="w", padx=20)
+average__number.pack(anchor="w",padx=20)
 
-# Students table heading
+#students table heading
 table_title = tk.Label(
     main_content,
     text="Student Records",
-    font=("Arial", 18, "bold"),
+    font=("Arial",18,"bold"),
     bg="#F4F6F9",
     fg="#1E293B"
 )
-table_title.pack(anchor="w", padx=30, pady=(30, 10))
+table_title.pack(anchor="w",padx=30,pady=20)
 
-# Create the student table
+#Create a frame to hold the table and scrollbar
+table_frame = tk.Frame(main_content,bg="#F4F6F9")
+table_frame.pack(fill="both",expand=True,padx=30,pady=10)
+
+#Create the Student table
 student_table = ttk.Treeview(
     main_content,
-    columns=("ID", "Name", "Marks"),
-    show="headings"
+    columns=("ID","Name","Marks"), #We are defining three columns for our table
+    show="headings"#This tells Treeview to display our column headings rather than its default tree column.
 )
 
-# Configure table headings
-student_table.heading("ID", text="Student ID")
-student_table.heading("Name", text="Student Name")
-student_table.heading("Marks", text="Marks")
+#Create vertical scrollbar
+scrollbar = ttk.Scrollbar(
+    table_frame,
+    orient="vertical",
+    command=student_table.yview
+)
 
-# Configure column widths
-student_table.column("ID", width=100, anchor="center")
-student_table.column("Name", width=200, anchor="w")
-student_table.column("Marks", width=100, anchor="center")
+#Connect table to scrollbar
+student_table.configure(yscrollcommand=scrollbar.set)
 
-# Display the table
-student_table.pack(fill="x", padx=30, pady=10)
+#Display table and scrollbar
+student_table.pack(side="left",fill="both",expand=True)
+scrollbar.pack(side="right",fill="y")
 
+
+#Configure table headings
+student_table.heading("ID",text="Student ID")
+student_table.heading("Name",text="Student Name")
+student_table.heading("Marks",text="Marks")
+
+#Configure colum widths
+student_table.column("ID",width=100,anchor="center")
+student_table.column("Name",width=200,anchor="center")
+student_table.column("Marks",width=100,anchor="center")
+
+student_table.pack(anchor="w",padx=30,pady=(20))
+
+
+#Inserting student record into the table
+for student in students:
+    student_table.insert(
+        "",      # Add the row directly to the main table (no parent row).
+        "end",   # Add the row after all existing rows (at the bottom).
+        values=(
+            student["id"],
+            student["name"],
+            student["marks"]
+        )
+    )
+
+print(students)
+print("Total students:", len(students))
 #Run the interface
 root.mainloop()
 
