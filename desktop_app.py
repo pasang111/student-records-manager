@@ -5,9 +5,6 @@ from tkinter import ttk #ttk provides widgets with a more modern, platform-theme
 with open("data/students.json", "r", encoding="UTF-8") as file:
     students  = json.load(file)
 
-print(students)
-print("Total students:", len(students))
-
 # Calculate average student marks
 if students:
     average_marks = sum(student["marks"] for student in students) / len(students)
@@ -86,7 +83,9 @@ add_student_label.pack(fill="x", padx=20, pady=12)
 
 # Create the main content area
 main_content = tk.Frame(root, bg="#F4F6F9")
-main_content.pack(side="left", fill="both", expand=True)
+main_content.pack(side="left", fill="both", expand=True) #NOTE sideb is used with .pack() to position a widget against a side of its parent container.
+
+#anchor controls alignment within the space allocated to a widget.
 
 # Dashboard heading
 dashboard_title = tk.Label(
@@ -172,13 +171,67 @@ table_title = tk.Label(
 )
 table_title.pack(anchor="w",padx=30,pady=20)
 
+#Create the search area
+search_frame = tk.Frame(main_content, bg="#F4F6F9")
+search_frame.pack(fill="x",padx=30,pady=10)
+
+#Search label
+search_label = tk.Label(
+    search_frame,
+    text="Search Students",
+    font=("Arial",11),
+    bg="#F4F6F9",
+    fg="#1E293B"
+)
+search_label.pack(side="left",padx=(0,10))
+
+#Search Input Field
+search_entry = ttk.Entry(
+    search_frame,
+    width=30,
+    font=("Arial",11)
+)
+search_entry.pack(side="left",padx=5)
+
+#Search for students
+def search_student():
+    query = search_entry.get().strip() #command=search_student passes the function to the button. It runs when clicked.
+# command=search_student() calls the function immediately, which is not what we want
+
+    #Clear the existing table
+    for row in student_table.get_children():
+        student_table.delete(row)
+
+    #Search for matching students
+    for student in students:
+        if (
+            query.lower() in student["name"].lower()
+            or (query.isdigit() and student["id"] == int(query))
+        ):
+            student_table.insert(
+                "",
+                "end",
+                values=(
+                    student["id"],
+                    student["name"],
+                    student["marks"]
+                )
+            )
+#Search button
+search_button = ttk.Button(
+    search_frame,
+    text="Search",
+    command=search_student
+)
+search_button.pack(side="left",padx=10)
+
 #Create a frame to hold the table and scrollbar
 table_frame = tk.Frame(main_content,bg="#F4F6F9")
 table_frame.pack(fill="both",expand=True,padx=30,pady=10)
 
 #Create the Student table
 student_table = ttk.Treeview(
-    main_content,
+    table_frame,
     columns=("ID","Name","Marks"), #We are defining three columns for our table
     show="headings"#This tells Treeview to display our column headings rather than its default tree column.
 )
@@ -208,9 +261,6 @@ student_table.column("ID",width=100,anchor="center")
 student_table.column("Name",width=200,anchor="center")
 student_table.column("Marks",width=100,anchor="center")
 
-student_table.pack(anchor="w",padx=30,pady=(20))
-
-
 #Inserting student record into the table
 for student in students:
     student_table.insert(
@@ -223,8 +273,6 @@ for student in students:
         )
     )
 
-print(students)
-print("Total students:", len(students))
 #Run the interface
 root.mainloop()
 
