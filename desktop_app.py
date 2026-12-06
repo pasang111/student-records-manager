@@ -227,7 +227,7 @@ search_button.pack(side="left",padx=10)
 
 #Display all the students
 def show_all_students():
-    
+
     search_entry.delete(0, tk.END)
     #Clear the existing table
     for row in student_table.get_children():
@@ -251,6 +251,95 @@ show_all_button = ttk.Button(
     command=show_all_students
 )
 show_all_button.pack(side="left",padx=10)
+
+#Create the add student form
+add_student_frame = tk.Frame(
+    main_content,
+    bg="#FFFFFF"
+)
+add_student_frame.pack(fill="x",padx=30,pady=10)
+
+#Add student from heading
+add_student_title = tk.Label(
+    add_student_frame,
+    text="Add New Student",
+    font=("Arial",14,"bold"),
+    bg="#FFFFFF",
+    fg="#1E293B"
+)
+add_student_title.pack(anchor="w",padx=15,pady=10)
+
+#Student ID label
+id_label = tk.Label(
+    add_student_frame,
+    text="Student ID",
+    font=("Arial,11"),
+    bg="#FFFFFF",
+    fg="#1E293B"
+)
+id_label.pack(side="left", padx=(15, 5), pady=10)
+
+#Student ID input
+id_entry = ttk.Entry(
+    add_student_frame,
+    width=30,
+    font=("Arial",11)
+)
+id_entry.pack(side="left",padx=5,pady=10)
+
+#Student Name Label
+name_label = tk.Label(
+    add_student_frame,
+    text="Student Name:",
+    font=("Arial",11),
+    bg="#FFFFFF",
+    fg="#1E293B"
+)
+name_label.pack(side='left',padx=(15,5),pady=10)
+
+name_entry = ttk.Entry(
+    add_student_frame,
+    width=30,
+    font=("Arial",11)
+)
+name_entry.pack(side="left",padx=5,pady=10)
+
+#Student Mark label
+mark_label = tk.Label(
+    add_student_frame,
+    text="Student Marks:",
+    font=("Arial",11),
+    bg="#FFFFFF",
+    fg="#1E293B"
+)
+mark_label.pack(side="left",padx=(15,5),pady=10)
+
+#Student Marks input
+mark_entry = ttk.Entry(
+    add_student_frame,
+    width=30,
+    font=("Arial",11)
+)
+mark_entry.pack(side="left",padx=5,pady=10)
+
+#Add new student
+def add_student():
+    student_id = id_entry.get()
+    student_name = name_entry.get()
+    student_marks = mark_entry.get()
+
+    print("Student ID:", student_id)
+    print("Student Name:", student_name)
+    print("Student Marks:", student_marks)
+
+#Add student button
+add_student_button = ttk.Button(
+    add_student_frame,
+    text="Add Student",
+    command=add_student
+)
+add_student_button.pack(side="left",padx=15,pady=10)
+
 
 #Create a frame to hold the table and scrollbar
 table_frame = tk.Frame(main_content,bg="#F4F6F9")
