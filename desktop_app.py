@@ -347,6 +347,65 @@ def add_student():
         )
         return
 
+    #Check for duplicate student ID
+    for student in students:
+        if student["id"] == student_id:
+            messagebox.showwarning(
+                "Duplicate ID",
+                "This Student ID already exists"
+            )
+            return
+
+    #Validate Student Marks
+    if student_marks <0 or student_marks > 100:
+        messagebox.showwarning(
+            "Invalid Marks",
+            "Student marks must be between 0 to 100"
+        )
+        return
+
+    #Check for duplicate student Name
+    for student in students:
+        if student["name"] == student_name:
+            messagebox.showwarning(
+                "Duplicate Name",
+                "Student Name already exists please try with different name"
+            )
+            return
+
+    new_student = {
+        "id":student_id,
+        "name":student_name,
+        "marks":student_marks
+    }
+    students.append(new_student)
+
+    with open("data/students.json","w",encoding="UTF-8") as file:
+        json.dump(students,file,indent=4)
+
+    student_table.insert(
+        "",
+        "end",
+        values=(student_id,student_name,student_marks)
+    )
+    total_number.config(text=str(len(students)))
+
+    # Calculate updated average marks
+    average_marks = sum(student["marks"] for student in students) / len(students)
+
+    # Update average marks label
+    average__number.config(text=f"{average_marks:.2f}")
+
+    # Clear input fields
+    id_entry.delete(0, tk.END) #The end of the text inside the Entry field.
+    name_entry.delete(0, tk.END)
+    mark_entry.delete(0, tk.END)
+
+    messagebox.showinfo(
+        "Success",
+        "Student added successfully!"
+    )
+
     print("Student ID:", student_id)
     print("Student Name:", student_name)
     print("Student Marks:", student_marks)
