@@ -1,6 +1,7 @@
 import json
 import tkinter as tk
 from tkinter import ttk #ttk provides widgets with a more modern, platform-themed appearance
+from tkinter import messagebox
 
 with open("data/students.json", "r", encoding="UTF-8") as file:
     students  = json.load(file)
@@ -327,6 +328,24 @@ def add_student():
     student_id = id_entry.get()
     student_name = name_entry.get()
     student_marks = mark_entry.get()
+
+    #Check for empty fields
+    if not student_id or not student_name or not student_marks:
+        messagebox.showwarning(
+            "Missing Information",
+            "Please fill in all fields."
+        )
+        return
+
+    try:
+        student_id = int(student_id)
+        student_marks = int(student_marks)
+    except ValueError:
+        messagebox.showwarning(
+            "Invalid Input",
+            "Student ID or Marks must be numbers"
+        )
+        return
 
     print("Student ID:", student_id)
     print("Student Name:", student_name)
