@@ -225,6 +225,33 @@ search_button = ttk.Button(
 )
 search_button.pack(side="left",padx=10)
 
+#Display all the students
+def show_all_students():
+    
+    search_entry.delete(0, tk.END)
+    #Clear the existing table
+    for row in student_table.get_children():
+        student_table.delete(row)
+
+    #Insert all students
+    for student in students:
+        student_table.insert(
+            "",
+            "end",
+            values=(
+                student["id"],
+                student["name"],
+                student["marks"]
+            )
+        )
+
+show_all_button = ttk.Button(
+    search_frame,
+    text="Show All",
+    command=show_all_students
+)
+show_all_button.pack(side="left",padx=10)
+
 #Create a frame to hold the table and scrollbar
 table_frame = tk.Frame(main_content,bg="#F4F6F9")
 table_frame.pack(fill="both",expand=True,padx=30,pady=10)
