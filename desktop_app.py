@@ -283,7 +283,7 @@ id_label.pack(side="left", padx=(15, 5), pady=10)
 #Student ID input
 id_entry = ttk.Entry(
     add_student_frame,
-    width=30,
+    width=25,
     font=("Arial",11)
 )
 id_entry.pack(side="left",padx=5,pady=10)
@@ -300,7 +300,7 @@ name_label.pack(side='left',padx=(15,5),pady=10)
 
 name_entry = ttk.Entry(
     add_student_frame,
-    width=30,
+    width=25,
     font=("Arial",11)
 )
 name_entry.pack(side="left",padx=5,pady=10)
@@ -318,10 +318,60 @@ mark_label.pack(side="left",padx=(15,5),pady=10)
 #Student Marks input
 mark_entry = ttk.Entry(
     add_student_frame,
-    width=30,
+    width=25,
     font=("Arial",11)
 )
 mark_entry.pack(side="left",padx=5,pady=10)
+
+def remove_student():
+    selected_item = student_table.selection()
+
+    #Check Weather a student is selected
+    if not selected_item:
+        messagebox.showwarning(
+            "No Selection",
+            "Please select a student to remove."
+        )
+        return
+
+    student_data = student_table.item(selected_item[0])
+    student_values = student_data["values"]
+
+    #Get the student id
+    student_id = int(student_values[0])
+
+    #Find and remove the student
+    for student in students:
+        if student["id"] == student_id:
+            students.remove(student)
+            break
+            
+    #Save updated students list to json
+    with open("data/students.json","w",encoding="utf-8") as file:
+        json.dump(students,file,indent=4) #"w" overwrites the old JSON file with our updated student list.
+    
+    #Remove the selected row from the table    
+    student_table.delete(selected_item[0])
+
+    #Update total student count
+    total_number.config(text=str(len(students)))
+
+    #Calculate updated average marks
+    if students:
+        average__marks = sum(
+            student["marks"] for student in students
+        ) /len(students)
+    else:
+        average__marks = 0
+
+    #Update average marks label
+    average__marks.config(text=f"{average_marks:.2f}")
+
+    #Show success message
+    messagebox.showinfo(
+        "Success",
+        "Student Removed Successfully"
+    )
 
 #Add new student
 def add_student():
@@ -416,8 +466,14 @@ add_student_button = ttk.Button(
     text="Add Student",
     command=add_student
 )
-add_student_button.pack(side="left",padx=15,pady=10)
+add_student_button.pack(side="left",padx=5,pady=5)
 
+remove_student_button = ttk.Button(
+    add_student_frame,
+    text="Remove Student",
+    command=remove_student
+)
+remove_student_button.pack(side="left",padx=5,pady=5)
 
 #Create a frame to hold the table and scrollbar
 table_frame = tk.Frame(main_content,bg="#F4F6F9")
@@ -469,5 +525,4 @@ for student in students:
 
 #Run the interface
 root.mainloop()
-..
 
