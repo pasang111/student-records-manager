@@ -356,6 +356,12 @@ def remove_student():
     #Update total student count
     total_number.config(text=str(len(students)))
 
+    #Show success message
+    messagebox.showinfo(
+        "Success",
+        "Student Removed Successfully"
+    )
+
     #Calculate updated average marks
     if students:
         average__marks = sum(
@@ -367,11 +373,7 @@ def remove_student():
     #Update average marks label
     average__marks.config(text=f"{average_marks:.2f}")
 
-    #Show success message
-    messagebox.showinfo(
-        "Success",
-        "Student Removed Successfully"
-    )
+    
 
 #Add new student
 def add_student():
