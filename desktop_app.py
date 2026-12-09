@@ -283,7 +283,7 @@ id_label.pack(side="left", padx=(15, 5), pady=10)
 #Student ID input
 id_entry = ttk.Entry(
     add_student_frame,
-    width=25,
+    width=20,
     font=("Arial",11)
 )
 id_entry.pack(side="left",padx=5,pady=10)
@@ -300,7 +300,7 @@ name_label.pack(side='left',padx=(15,5),pady=10)
 
 name_entry = ttk.Entry(
     add_student_frame,
-    width=25,
+    width=20,
     font=("Arial",11)
 )
 name_entry.pack(side="left",padx=5,pady=10)
@@ -318,7 +318,7 @@ mark_label.pack(side="left",padx=(15,5),pady=10)
 #Student Marks input
 mark_entry = ttk.Entry(
     add_student_frame,
-    width=25,
+    width=20,
     font=("Arial",11)
 )
 mark_entry.pack(side="left",padx=5,pady=10)
@@ -373,7 +373,33 @@ def remove_student():
     #Update average marks label
     average__marks.config(text=f"{average_marks:.2f}")
 
-    
+def update_student():
+    selected_item = student_table.selection()
+
+    student_data = student_table.item(selected_item[0])
+
+    student_values = student_data["values"]
+
+    student_id = int(student_values[0])
+
+    for student in students:
+        if student["id"] == student_id:
+            print("Student found:", student)
+            break
+
+    if not selected_item:
+        messagebox.showwarning(
+            "No Selection",
+            "Please select a student to update"
+        )
+        return
+
+update_student_button = ttk.Button(
+    add_student_frame,
+    text="Update Student",
+    command=update_student
+)
+update_student_button.pack(side="left",padx=5,pady=5)
 
 #Add new student
 def add_student():
