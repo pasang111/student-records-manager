@@ -2,7 +2,7 @@
     {
         "id": 101,
         "name": "Ram",
-        "marks": 75
+        "marks": 66
     },
     {
         "id": 102,
@@ -18,10 +18,5 @@
         "id": 104,
         "name": "Gita",
         "marks": 85
-    },
-    {
-        "id": 105,
-        "name": "Pasang",
-        "marks": 98
     }
 ]

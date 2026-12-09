@@ -2,6 +2,8 @@ import json
 import tkinter as tk
 from tkinter import ttk #ttk provides widgets with a more modern, platform-themed appearance
 from tkinter import messagebox
+from tkinter import simpledialog
+
 
 with open("data/students.json", "r", encoding="UTF-8") as file:
     students  = json.load(file)
@@ -374,25 +376,78 @@ def remove_student():
     average__marks.config(text=f"{average_marks:.2f}")
 
 def update_student():
+
     selected_item = student_table.selection()
 
+    if not selected_item:
+        messagebox.showwarning(
+            "Update Student",
+            "Please Select the marks you want to update"
+        )    
+
+    #Get selected students details
     student_data = student_table.item(selected_item[0])
 
     student_values = student_data["values"]
 
     student_id = int(student_values[0])
 
+    #find the selected student
     for student in students:
         if student["id"] == student_id:
-            print("Student found:", student)
-            break
+            #simpledialog is a popup window that contains an input field where the user can type something.
+            new_marks = simpledialog.askinteger( #ask integer is to get an integer number from the user
+                "Update Marks",
+                "Enter new marks"
+            )
 
-    if not selected_item:
-        messagebox.showwarning(
-            "No Selection",
-            "Please select a student to update"
-        )
-        return
+            #Check if the user is cancelled
+            if new_marks is None:
+                return
+
+            #Validate marks
+            if new_marks <0 or new_marks >100:
+                messagebox.showwarning(
+                    "Invalid Marks",
+                    "Marks must be between 0 to 100"
+                )
+                return
+
+            #Update student marks
+            student["marks"] = new_marks
+
+            #Save updated records to JSON
+            with open("data/students.json","w",encoding="utf-8")as file:
+                json.dump(students,file,indent=4)
+
+            #Clear existing rows from the table
+            for row in student_table.get_children():
+                student_table.delete(row)
+
+            #Insert updatred student records
+            for current_student in students:
+                student_table.insert(
+                    "",
+                    "end",
+                    values=(
+                        current_student["id"],
+                        current_student["name"],
+                        current_student["marks"]
+                    )
+                )
+
+            #Update average marks
+            average__marks = sum(
+                current_student["marks"] for current_student in students
+            )/len(students)
+
+            average__number.config(text=f"{average__marks:.2f}")
+
+            #Show succeess message
+            messagebox.showinfo(
+                "Success",
+                "Student marks or updated successfully"
+            )
 
 update_student_button = ttk.Button(
     add_student_frame,
