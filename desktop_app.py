@@ -203,6 +203,43 @@ highest_number = tk.Label(
 )
 highest_number.pack(anchor="w",padx=20)
 
+#Create lowest marks card
+lowest_card = tk.Frame(
+    main_content,
+    bg="White",
+    width=250,
+    height=130
+)
+lowest_card.pack(anchor="w",padx=30,pady=20)
+
+lowest_card.propagate(False)
+
+#Heading for lowest marks
+lowest_title = tk.Label(
+    lowest_card,
+    text="Lowest Marks",
+    font=("Arial",16),
+    bg="White",
+    fg=("#1E293B")
+)
+lowest_title.pack(anchor="w",padx=20,pady=20)
+
+#For the lowest marks displaying
+if students:
+    marks = [student["marks"] for student in students]
+    lowest_marks = min(marks)
+else:
+    lowest_marks = 0
+
+#Display the lowest marks
+lowest_number = tk.Label(
+    lowest_card,
+    text=lowest_marks,
+    font=("Arial",28,"bold"),
+    bg="White",
+    fg="#1E293B"
+)
+lowest_number.pack(anchor="w",padx=20)
 
 #students table heading
 table_title = tk.Label(
