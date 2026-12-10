@@ -164,6 +164,46 @@ average__number = tk.Label(
 )
 average__number.pack(anchor="w",padx=20)
 
+#Create highest marks card
+highest_card = tk.Frame(
+    main_content,
+    bg="White",
+    width=250,
+    height=130
+)
+highest_card.pack(anchor="w",padx=30,pady=10)
+
+#prevernt from shrinking
+highest_card.propagate(False)
+
+#Card heading
+highest_title = tk.Label(
+    highest_card,
+    text="Highest Marks",
+    font=("Arial",16),
+    bg="White",
+    fg="#1E293B"
+)
+highest_title.pack(anchor="w",padx=20,pady=(20,5))
+
+
+if students:
+    marks = [student["marks"] for student in students]
+    highest_marks = max(marks)
+else:
+    highest_marks = 0
+
+#Display the highest marks
+highest_number = tk.Label(
+    highest_card,
+    text=highest_marks,
+    font=("Arial",28,"bold"),
+    bg="White",
+    fg="#1E293B"
+)
+highest_number.pack(anchor="w",padx=20)
+
+
 #students table heading
 table_title = tk.Label(
     main_content,
@@ -562,6 +602,11 @@ def add_student():
     # Update average marks label
     average__number.config(text=f"{average_marks:.2f}")
 
+    if students:
+        marks = [students["marks"] for student in students]
+        highest_marks = max(marks)
+    else:
+        highest_marks = 0
     # Clear input fields
     id_entry.delete(0, tk.END) #The end of the text inside the Entry field.
     name_entry.delete(0, tk.END)
