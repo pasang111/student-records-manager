@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import ttk #ttk provides widgets with a more modern, platform-themed appearance
 from tkinter import messagebox
 from tkinter import simpledialog
-
+from algorithms.student_sort import sort_student_by_marks as sort
 
 with open("data/students.json", "r", encoding="UTF-8") as file:
     students  = json.load(file)
@@ -320,7 +320,7 @@ mark_label.pack(side="left",padx=(15,5),pady=10)
 #Student Marks input
 mark_entry = ttk.Entry(
     add_student_frame,
-    width=20,
+    width=10,
     font=("Arial",11)
 )
 mark_entry.pack(side="left",padx=5,pady=10)
@@ -374,6 +374,39 @@ def remove_student():
 
     #Update average marks label
     average__marks.config(text=f"{average_marks:.2f}")
+
+def sort_students():
+
+    if not students:
+        messagebox.showwarning(
+            "Empty List",
+            "No Student available to sort"
+        )
+        return  
+
+    sorted_students = sort(students)
+
+    for row in student_table.get_children(): #get_children() gets all the row id not the data or the values inside it
+        student_table.delete(row)
+
+    for student in sorted_students:
+        student_table.insert(
+            "",
+            "end",
+            values=(
+                student["id"],
+                student["name"],
+                student["marks"]
+            )
+        )
+
+sort_button = ttk.Button(
+    add_student_frame,
+    text="Sort by Marks",
+    command=sort_students
+)
+sort_button.pack(side="left",padx=3,pady=3)
+
 
 def update_student():
 
