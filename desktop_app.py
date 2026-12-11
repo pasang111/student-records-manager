@@ -114,7 +114,7 @@ total_card = tk.Frame(
     width=250,
     height=130
 )
-total_card.pack(side="left",padx=10,pady=10)
+total_card.pack(side="left", padx=5, pady=10)
 
 # Prevent the card from shrinking
 total_card.pack_propagate(False)
@@ -146,7 +146,7 @@ average_card = tk.Frame(
     width=250,
     height=130
 )
-average_card.pack(side="left",padx=10,pady=10)
+average_card.pack(side="left", padx=5, pady=10)
 
 #Prevent the card from shrinking
 average_card.propagate(False)
@@ -178,7 +178,7 @@ highest_card = tk.Frame(
     width=250,
     height=130
 )
-highest_card.pack(side="left",padx=10,pady=10)
+highest_card.pack(side="left", padx=5, pady=10)
 
 #prevernt from shrinking
 highest_card.propagate(False)
@@ -217,7 +217,7 @@ lowest_card = tk.Frame(
     width=250,
     height=130
 )
-lowest_card.pack(anchor="w",padx=30,pady=20)
+lowest_card.pack(side="left", padx=5, pady=10)
 
 lowest_card.propagate(False)
 
@@ -356,7 +356,14 @@ add_student_title = tk.Label(
     bg="#FFFFFF",
     fg="#1E293B"
 )
-add_student_title.pack(anchor="w",padx=15,pady=10)
+add_student_title.grid(
+    row=0,
+    column=0,
+    columnspan=4,
+    sticky="w",
+    padx=15,
+    pady=10
+)
 
 #Student ID label
 id_label = tk.Label(
@@ -366,7 +373,13 @@ id_label = tk.Label(
     bg="#FFFFFF",
     fg="#1E293B"
 )
-id_label.pack(side="left", padx=(15, 5), pady=10)
+id_label.grid(
+    row=1,
+    column=0,
+    sticky="w",
+    padx=(15, 5),
+    pady=10
+)
 
 #Student ID input
 id_entry = ttk.Entry(
@@ -374,7 +387,13 @@ id_entry = ttk.Entry(
     width=20,
     font=("Arial",11)
 )
-id_entry.pack(side="left",padx=5,pady=10)
+id_entry.grid(
+    row=1,
+    column=1,
+    sticky="ew",
+    padx=5,
+    pady=10
+)
 
 #Student Name Label
 name_label = tk.Label(
@@ -384,14 +403,26 @@ name_label = tk.Label(
     bg="#FFFFFF",
     fg="#1E293B"
 )
-name_label.pack(side='left',padx=(15,5),pady=10)
+name_label.grid(
+    row=1,
+    column=2,
+    sticky="w",
+    padx=(15, 5),
+    pady=10
+)
 
 name_entry = ttk.Entry(
     add_student_frame,
     width=20,
     font=("Arial",11)
 )
-name_entry.pack(side="left",padx=5,pady=10)
+name_entry.grid(
+    row=1,
+    column=3,
+    sticky="ew",
+    padx=5,
+    pady=10
+)
 
 #Student Mark label
 mark_label = tk.Label(
@@ -401,7 +432,13 @@ mark_label = tk.Label(
     bg="#FFFFFF",
     fg="#1E293B"
 )
-mark_label.pack(side="left",padx=(15,5),pady=10)
+mark_label.grid(
+    row=2,
+    column=0,
+    sticky="w",
+    padx=(15, 5),
+    pady=10
+)
 
 #Student Marks input
 mark_entry = ttk.Entry(
@@ -409,7 +446,13 @@ mark_entry = ttk.Entry(
     width=10,
     font=("Arial",11)
 )
-mark_entry.pack(side="left",padx=5,pady=10)
+mark_entry.grid(
+    row=2,
+    column=1,
+    sticky="ew",
+    padx=5,
+    pady=10
+)
 
 def remove_student():
     selected_item = student_table.selection()
@@ -479,7 +522,7 @@ sort_button = ttk.Button(
     text="Sort by Marks",
     command=sort_students
 )
-sort_button.pack(side="left",padx=3,pady=3)
+sort_button.grid(row=3, column=0, padx=5, pady=10, sticky="ew")
 
 
 def update_student():
@@ -491,7 +534,8 @@ def update_student():
             "Update Student",
             "Please Select the marks you want to update"
         )    
-
+        return
+    
     #Get selected students details
     student_data = student_table.item(selected_item[0])
 
@@ -556,7 +600,7 @@ update_student_button = ttk.Button(
     text="Update Student",
     command=update_student
 )
-update_student_button.pack(side="left",padx=5,pady=5)
+update_student_button.grid(row=3, column=1, padx=5, pady=10, sticky="ew")
 
 #Add new student
 def add_student():
@@ -635,9 +679,7 @@ def add_student():
         "Student added successfully!"
     )
 
-    print("Student ID:", student_id)
-    print("Student Name:", student_name)
-    print("Student Marks:", student_marks)
+    refresh_dashboard()
 
 #Add student button
 add_student_button = ttk.Button(
@@ -645,14 +687,14 @@ add_student_button = ttk.Button(
     text="Add Student",
     command=add_student
 )
-add_student_button.pack(side="left",padx=5,pady=5)
+add_student_button.grid(row=3, column=2, padx=5, pady=10, sticky="ew")
 
 remove_student_button = ttk.Button(
     add_student_frame,
     text="Remove Student",
     command=remove_student
 )
-remove_student_button.pack(side="left",padx=5,pady=5)
+remove_student_button.grid(row=3, column=3, padx=5, pady=10, sticky="ew")
 
 #Create a frame to hold the table and scrollbar
 table_frame = tk.Frame(main_content,bg="#F4F6F9")
@@ -663,6 +705,39 @@ student_table = ttk.Treeview(
     table_frame,
     columns=("ID","Name","Marks"), #We are defining three columns for our table
     show="headings"#This tells Treeview to display our column headings rather than its default tree column.
+)
+
+# Style the student table
+style = ttk.Style(root)
+style.theme_use("clam")
+
+style.configure(
+    "Treeview",
+    rowheight=32,
+    font=("Arial", 11),
+    background="white",
+    foreground="#1E293B",
+    fieldbackground="white"
+)
+
+style.configure(
+    "Treeview.Heading",
+    font=("Arial", 11, "bold"),
+    background="#1E293B",
+    foreground="white"
+)
+# Style application buttons
+style.configure(
+    "TButton",
+    font=("Arial", 10, "bold"),
+    padding=(10, 6),
+    background="#E2E8F0",
+    foreground="#1E293B"
+)
+
+style.map(
+    "TButton",
+    background=[("active", "#CBD5E1")]
 )
 
 #Create vertical scrollbar
@@ -720,12 +795,6 @@ def refresh_dashboard():
     average__number.config(text=f"{average_marks:.2f}")
     highest_number.config(text=highest_marks)
     lowest_number.config(text=lowest_marks)
-
-
-
-
-
-
 
 #Run the interface
 root.mainloop()
