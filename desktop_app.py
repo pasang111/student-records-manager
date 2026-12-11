@@ -297,6 +297,8 @@ def search_student():
                     student["marks"]
                 )
             )
+        refresh_dashboard()
+        
 #Search button
 search_button = ttk.Button(
     search_frame,
@@ -432,25 +434,13 @@ def remove_student():
     #Remove the selected row from the table    
     student_table.delete(selected_item[0])
 
-    #Update total student count
-    total_number.config(text=str(len(students)))
+    refresh_dashboard()
 
     #Show success message
     messagebox.showinfo(
         "Success",
         "Student Removed Successfully"
     )
-
-    #Calculate updated average marks
-    if students:
-        average__marks = sum(
-            student["marks"] for student in students
-        ) /len(students)
-    else:
-        average__marks = 0
-
-    #Update average marks label
-    average__marks.config(text=f"{average_marks:.2f}")
 
 def sort_students():
 
@@ -546,13 +536,8 @@ def update_student():
                     )
                 )
 
-            #Update average marks
-            average__marks = sum(
-                current_student["marks"] for current_student in students
-            )/len(students)
-
-            average__number.config(text=f"{average__marks:.2f}")
-
+            refresh_dashboard()
+            
             #Show succeess message
             messagebox.showinfo(
                 "Success",
@@ -631,19 +616,7 @@ def add_student():
         "end",
         values=(student_id,student_name,student_marks)
     )
-    total_number.config(text=str(len(students)))
-
-    # Calculate updated average marks
-    average_marks = sum(student["marks"] for student in students) / len(students)
-
-    # Update average marks label
-    average__number.config(text=f"{average_marks:.2f}")
-
-    if students:
-        marks = [students["marks"] for student in students]
-        highest_marks = max(marks)
-    else:
-        highest_marks = 0
+    
     # Clear input fields
     id_entry.delete(0, tk.END) #The end of the text inside the Entry field.
     name_entry.delete(0, tk.END)
@@ -720,6 +693,31 @@ for student in students:
             student["marks"]
         )
     )
+
+#Dashboard refresh 
+def refresh_dashboard():
+
+    if student:
+        marks = [student["marks"] for student in students] #This creates a list containing only the marks of all students.
+
+        average_marks = sum(marks) / len(marks)
+        highest_marks = max(marks)
+        lowest_marks = min(marks)
+    else:
+        average_marks = 0
+        highest_marks = 0
+        lowest_marks = 0
+
+    total_number.config(text=str(len(students))) #tk.label creates new label while .config changes an existing label
+    average__number.config(text=f"{average_marks:.2f}")
+    highest_number.config(text=highest_marks)
+    lowest_number.config(text=lowest_marks)
+
+
+
+
+
+
 
 #Run the interface
 root.mainloop()
