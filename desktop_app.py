@@ -606,7 +606,7 @@ def add_student():
                 "Duplicate Name",
                 "Student Name already exists please try with different name"
             )
-            return
+            return  
 
     new_student = {
         "id":student_id,
@@ -623,7 +623,8 @@ def add_student():
         "end",
         values=(student_id,student_name,student_marks)
     )
-    
+    refresh_dashboard()
+
     # Clear input fields
     id_entry.delete(0, tk.END) #The end of the text inside the Entry field.
     name_entry.delete(0, tk.END)
@@ -704,7 +705,7 @@ for student in students:
 #Dashboard refresh 
 def refresh_dashboard():
 
-    if student:
+    if students:
         marks = [student["marks"] for student in students] #This creates a list containing only the marks of all students.
 
         average_marks = sum(marks) / len(marks)
