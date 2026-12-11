@@ -100,14 +100,21 @@ dashboard_title = tk.Label(
 )
 dashboard_title.pack(anchor="w", padx=30, pady=30)
 
+#Frame to hold dashboard
+dashboard_card_frame = tk.Frame(
+    main_content,
+    bg="#F4F6F9"
+)
+dashboard_card_frame.pack(fill="x",padx=20)
+
 # Create the total students card
 total_card = tk.Frame(
-    main_content,
+    dashboard_card_frame,
     bg="white",
     width=250,
     height=130
 )
-total_card.pack(anchor="w", padx=30, pady=10)
+total_card.pack(side="left",padx=10,pady=10)
 
 # Prevent the card from shrinking
 total_card.pack_propagate(False)
@@ -134,12 +141,12 @@ total_number.pack(anchor="w",padx=20)
 
 #Create the average marks card
 average_card = tk.Frame(
-    main_content,
+    dashboard_card_frame,
     bg="white",
     width=250,
     height=130
 )
-average_card.pack(anchor="w",padx=30,pady=10)
+average_card.pack(side="left",padx=10,pady=10)
 
 #Prevent the card from shrinking
 average_card.propagate(False)
@@ -166,12 +173,12 @@ average__number.pack(anchor="w",padx=20)
 
 #Create highest marks card
 highest_card = tk.Frame(
-    main_content,
+    dashboard_card_frame,
     bg="White",
     width=250,
     height=130
 )
-highest_card.pack(anchor="w",padx=30,pady=10)
+highest_card.pack(side="left",padx=10,pady=10)
 
 #prevernt from shrinking
 highest_card.propagate(False)
@@ -205,7 +212,7 @@ highest_number.pack(anchor="w",padx=20)
 
 #Create lowest marks card
 lowest_card = tk.Frame(
-    main_content,
+    dashboard_card_frame,
     bg="White",
     width=250,
     height=130
